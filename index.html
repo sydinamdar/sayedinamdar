@@ -50,6 +50,7 @@
             p.parentNode.appendChild(btn);
           });
         }
+        
         addExpandButtons();
         const observer = new MutationObserver(addExpandButtons);
         observer.observe(document.body, { childList: true, subtree: true });
