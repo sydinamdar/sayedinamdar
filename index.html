@@ -5,10 +5,55 @@
     <link rel="icon" type="image/svg+xml" href="./si-favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sayed Inamdar Portfolio</title>
+    <style>
+      .rec-expand-btn {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #9333ea;
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      .rec-expand-btn:hover { text-decoration: underline; }
+      html.dark .rec-expand-btn { color: #c084fc; }
+    </style>
     <script type="module" crossorigin src="./assets/index-DpD2-tqU.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BTZsilvd.css">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        function addExpandButtons() {
+          const section = document.getElementById('recommendations');
+          if (!section) return;
+          section.querySelectorAll('p.line-clamp-12').forEach(function (p) {
+            if (p.dataset.expandSet) return;
+            p.dataset.expandSet = 'true';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rec-expand-btn';
+            btn.textContent = 'Show more';
+            btn.addEventListener('click', function () {
+              const clamped = p.classList.contains('line-clamp-12');
+              if (clamped) {
+                p.classList.remove('line-clamp-12');
+                btn.textContent = 'Show less';
+              } else {
+                p.classList.add('line-clamp-12');
+                btn.textContent = 'Show more';
+              }
+            });
+            p.parentNode.appendChild(btn);
+          });
+        }
+        addExpandButtons();
+        const observer = new MutationObserver(addExpandButtons);
+        observer.observe(document.body, { childList: true, subtree: true });
+      })();
+    </script>
   </body>
 </html>
